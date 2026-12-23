@@ -4,21 +4,27 @@ on:
   push: { branches: [main] }
   schedule: [{ cron: '17 3 * * *' }]
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write, actions: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    timeout-minutes: 5
+    permissions: { contents: read, actions: write }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node build.mjs
         env: { GITHUB_TOKEN: '${{ github.token }}' }
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
-      - id: out
-        uses: actions/deploy-pages@v4
       # GitHub вимикає розклад у репозиторії, де 60 днів нічого не міняли; це не дає йому заснути.
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/enable"
         env: { GH_TOKEN: '${{ github.token }}' }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v5
