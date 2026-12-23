@@ -42,10 +42,17 @@ const page = (await readFile('page.html', 'utf8'))
   .replace(/\[\[(.+?)\|(.+?)\|(.+?)\]\]/g, (_, uk, ru, en) => say({ uk, ru, en }))
   .replace(/%%(\w+)%%/g, (_, key) => parts[key]);
 await writeFile('site/index.html', page);
-await writeFile('site/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ROOT}sitemap.xml\nSitemap: ${ROOT}yourcards/sitemap.xml\n`);
+
+// Одна карта на весь домен: головна, сайти й усі сторінки YourCards з їхньої власної карти.
+const cards = await fetch(`${ROOT}yourcards/sitemap.xml`);
+if (!cards.ok) throw new Error(`карта YourCards: ${cards.status}`);
+const cardUrls = (await cards.text()).match(/<url>.*?<\/url>/gs) ?? [];
+if (!cardUrls.length) throw new Error('карта YourCards порожня');
+const own = ['', ...sites.filter((r) => r.name !== 'yourcards').map((r) => `${r.name}/`)].map((p) => `<url><loc>${ROOT}${p}</loc></url>`);
+await writeFile('site/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ROOT}sitemap.xml\n`);
 await writeFile('site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...sites.filter((r) => r.name !== 'yourcards').map((r) => `${r.name}/`)].map((p) => `  <url><loc>${ROOT}${p}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[...own, ...cardUrls].map((u) => `  ${u}`).join('\n')}
 </urlset>
 `);
 console.log(`сайтів: ${sites.length}, репозиторіїв: ${repos.length}`);
