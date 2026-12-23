@@ -1,0 +1,33 @@
+{
+  "hide": ["matematik1", "matematik1.github.io"],
+  "sites": {
+    "yourcards": {
+      "title": "YourCards",
+      "uk": "Інтерактивні листівки, які надсилаєш посиланням: день народження, Великдень, весілля та інші приводи.",
+      "ru": "Интерактивные открытки, которые отправляешь ссылкой: день рождения, Пасха, свадьба и другие поводы.",
+      "en": "Interactive greeting cards you send as a link: birthdays, Easter, weddings and more."
+    },
+    "kpi-schedule": {
+      "title": { "uk": "Розклад КПІ", "ru": "Расписание КПИ", "en": "KPI Schedule" },
+      "uk": "Застосунок для Windows і Android: знає, який зараз тиждень, і нагадує про пару.",
+      "ru": "Приложение для Windows и Android: знает, какая сейчас неделя, и напоминает о паре.",
+      "en": "An app for Windows and Android that knows the current week and reminds you about classes."
+    },
+    "midwinter": {
+      "title": "midwinter",
+      "uk": "Новорічна тема для BetterDiscord: зимова ніч, сніг і гірлянда.",
+      "ru": "Новогодняя тема для BetterDiscord: зимняя ночь, снег и гирлянда.",
+      "en": "A new year theme for BetterDiscord: a winter night, snow and a garland."
+    }
+  },
+  "repos": {
+    "DiscordBotByMarlBR": { "uk": "Discord-бот для свого сервера й клану в Dota 2", "ru": "Discord-бот для своего сервера и клана в Dota 2", "en": "Discord bot for one server and its Dota 2 clan" },
+    "WishList-web": { "uk": "Список бажань із пріоритетами й підрахунком бюджету", "ru": "Список желаний с приоритетами и подсчётом бюджета", "en": "Wishlist with priorities and a running budget" },
+    "SpringBloomApp": { "uk": "Весняні привітання для рідних, програма для Windows", "ru": "Весенние поздравления для родных, программа для Windows", "en": "Spring greetings for family, a Windows app" },
+    "Dota2AutoAcceptGame": { "uk": "Сам приймає знайдену гру в Dota 2", "ru": "Сам принимает найденную игру в Dota 2", "en": "Accepts a found Dota 2 match for you" },
+    "Delayed-Greeting": { "uk": "Привітання у вигляді сувою, що розгортається під музику", "ru": "Поздравление в виде свитка, который разворачивается под музыку", "en": "A greeting on a scroll that unrolls to music" },
+    "anim_inventory_java": { "uk": "Робить анімований інвентар для Minecraft Java", "ru": "Делает анимированный инвентарь для Minecraft Java", "en": "Makes animated inventories for Minecraft Java" },
+    "equation-solver-coursework": { "uk": "Курсова: розв’язує рівняння чисельними методами", "ru": "Курсовая: решает уравнения численными методами", "en": "Coursework: solves equations with numerical methods" },
+    "certifications-and-courses": { "uk": "Мої сертифікати й пройдені курси", "ru": "Мои сертификаты и пройденные курсы", "en": "My certificates and completed courses" }
+  }
+}
