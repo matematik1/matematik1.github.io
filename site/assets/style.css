@@ -24,6 +24,8 @@ h1 { font-size: clamp(36px, 7vw, 60px); line-height: 1.05; font-weight: 800; let
 .top p { color: var(--soft); font-size: 20px; line-height: 1.4; margin-top: 4px; }
 .langs { display: flex; align-self: start; }
 .langs button { min-width: 48px; min-height: 44px; padding: 4px 10px 0; border: 0; background: none; color: var(--soft); font: inherit; font-size: 17px; cursor: pointer; border-bottom: 3px solid transparent; }
+.langs [data-to=ru] { display: none; }
+.has-ru .langs [data-to=ru] { display: block; }
 .langs button:hover { color: var(--ink); }
 .langs [aria-pressed=true] { color: var(--ink); font-weight: 700; border-color: currentColor; }
 

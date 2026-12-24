@@ -10,14 +10,19 @@
   };
   const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
   const ready = new Promise((go) => { document.addEventListener('DOMContentLoaded', go); });
-  const byBrowser = () => navigator.languages.map((l) => l.slice(0, 2)).find((l) => LANGS.includes(l)) ?? 'en';
+  const byBrowser = (ru) => navigator.languages.map((l) => l.slice(0, 2)).find((l) => LANGS.includes(l) && (ru || l !== 'ru')) ?? 'en';
+
+  // Російську показуємо лише там, де її дозволяє сервер YourCards (за країною або тимчасово для всіх)
+  const place = fetch('https://yourcards-api.yourcards-api.workers.dev/api/locale', { signal: AbortSignal.timeout(1200) })
+    .then((r) => r.json()).catch(() => ({ lang: null, ru: false }));
+  place.then(({ ru }) => root.classList.toggle('has-ru', ru === true));
 
   let lang = saved();
-  if (LANGS.includes(lang)) root.dataset.l = lang;
+  if (LANGS.includes(lang) && lang !== 'ru') root.dataset.l = lang;
   else {
+    const wanted = lang;
     root.classList.add('waits');
-    lang = fetch('https://yourcards-api.yourcards-api.workers.dev/api/locale', { signal: AbortSignal.timeout(1200) })
-      .then((r) => r.json()).then((r) => (LANGS.includes(r.lang) ? r.lang : byBrowser())).catch(byBrowser);
+    lang = place.then((p) => (wanted === 'ru' && p.ru ? 'ru' : LANGS.includes(p.lang) ? p.lang : byBrowser(p.ru)));
   }
   Promise.all([lang, ready]).then(([l]) => {
     show(l);
